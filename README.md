@@ -40,4 +40,4 @@ Demonstrate responsive layout & checkbox functionality
 👨‍💻 Author
 
 Sathishkumar Rajendran
-Front-End Developer | React | Next.js | Tailwind CSS
+Front-End Developer | Next.js | Tailwind CSS
