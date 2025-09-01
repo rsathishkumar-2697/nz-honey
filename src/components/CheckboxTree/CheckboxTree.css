@@ -1,0 +1,211 @@
+/* CheckboxTree.css */
+.checkbox-tree {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tree-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.tree-container {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background: #fafafa;
+}
+
+.checkbox-item {
+  margin-bottom: 0.75rem;
+}
+
+.checkbox-item:last-child {
+  margin-bottom: 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.checkbox-label:hover {
+  color: #007bff;
+}
+
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  margin-right: 0.75rem;
+  position: relative;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* Checked state */
+.checkbox-input:checked + .checkbox-custom {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Indeterminate state */
+.checkbox-input:indeterminate + .checkbox-custom {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.checkbox-input:indeterminate + .checkbox-custom::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 8px;
+  width: 10px;
+  height: 2px;
+  background-color: white;
+  border-radius: 1px;
+}
+
+/* Hover states */
+.checkbox-label:hover .checkbox-custom {
+  border-color: #007bff;
+}
+
+/* Focus states for accessibility */
+.checkbox-input:focus + .checkbox-custom {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.checkbox-text {
+  user-select: none;
+  line-height: 1.4;
+}
+
+/* Children indentation */
+.checkbox-children {
+  margin-left: 2rem;
+  margin-top: 0.75rem;
+  padding-left: 1rem;
+  border-left: 2px solid #e0e0e0;
+}
+
+/* Different levels styling */
+.checkbox-item .checkbox-item .checkbox-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.checkbox-item .checkbox-item .checkbox-item .checkbox-label {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #666;
+}
+
+/* Debug Info */
+.debug-info {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.debug-info h3 {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.selected-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selected-item {
+  background: #007bff;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Empty state */
+.selected-items:empty::after {
+  content: 'No items selected';
+  color: #999;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .checkbox-tree {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .tree-container {
+    padding: 1rem;
+  }
+  
+  .checkbox-children {
+    margin-left: 1.5rem;
+  }
+  
+  .tree-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkbox-tree {
+    margin: 0.5rem;
+    padding: 1rem;
+  }
+  
+  .checkbox-children {
+    margin-left: 1rem;
+  }
+  
+  .checkbox-label {
+    font-size: 0.9rem;
+  }
+  
+  .selected-items {
+    gap: 0.25rem;
+  }
+}

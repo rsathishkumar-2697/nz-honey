@@ -1,23 +1,46 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Header from "./components/Header/Header";
+import Footer from "./components/Footer/Footer";
+import ProductSection from "./components/ProductSection/ProductSection";
+import CheckboxDemo from "./pages/CheckboxDemo/CheckboxDemo";
+import "./App.css";
 
 function App() {
+  const [currentPage, setCurrentPage] = useState("product");
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {/* Navigation */}
+      <nav className="app-nav">
+        <div className="nav-container">
+          <div className="nav-links">
+            <button
+              className={`nav-link ${currentPage === "product" ? "active" : ""}`}
+              onClick={() => setCurrentPage("product")}
+            >
+              Task 1: Product Page
+            </button>
+            <button
+              className={`nav-link ${currentPage === "checkbox" ? "active" : ""}`}
+              onClick={() => setCurrentPage("checkbox")}
+            >
+              Task 2: Checkbox Component
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="app-main">
+        {currentPage === "product" && (
+          <>
+            <Header />
+            <ProductSection />
+            <Footer />
+          </>
+        )}
+        {currentPage === "checkbox" && <CheckboxDemo />}
+      </main>
     </div>
   );
 }

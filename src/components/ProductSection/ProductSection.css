@@ -1,0 +1,36 @@
+/* ProductSection.css */
+.product-section {
+  padding: 2rem 0;
+  background-color: #ffffff;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .product-grid {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-section {
+    padding: 1rem 0;
+  }
+  
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    gap: 1.5rem;
+  }
+}
